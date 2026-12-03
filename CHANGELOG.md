@@ -3,6 +3,21 @@
 ## 2026.12.03
 
 ### What Changed
+- New testing twin `ohmychadwm-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `5a5a631`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login (the launcher already did this inline; it now uses the shared helper).
+
+### Technical Details
+- `usr/bin/exec-ohmychadwm`: the inline "no folder → copy from skel" block is replaced by `kiro-seed-config .config/ohmychadwm`
+  (kiro-system-files), with the old copy kept as the fallback when the helper is missing (plain Arch through ATT).
+
+### Files Modified
+- `usr/bin/exec-ohmychadwm`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
+## 2026.12.03
+
+### What Changed
 - **Password prompts work on a plain Arch install.** `polkit-gnome` is now a dependency instead of optional. Without
   it, nothing on a plain Arch install could ask for the password, so every change in the tweak tool that needs root
   (installing the rebuilt bar, the system and login-screen cursor) failed. Found on a VM installed with archinstall.

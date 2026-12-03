@@ -1,4 +1,6 @@
 <p align="center">
+
+> **Testing twin** of [ohmychadwm](https://github.com/kirodubes/ohmychadwm): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
   <img src="kiro.jpg" alt="Kiro" width="220" />
 </p>
 

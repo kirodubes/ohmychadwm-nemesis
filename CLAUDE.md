@@ -1,5 +1,17 @@
 # CLAUDE.md
 
+**This is ohmychadwm-nemesis, the testing twin of `~/KIRO/ohmychadwm`** (cloned with full history from production `5a5a631`,
+2026-12-03). Package `ohmychadwm-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/ohmychadwm-nemesis`, flow `flow-ohmychadwm-nemesis`,
+nemesis_repo) provides/conflicts `ohmychadwm`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/ohmychadwm`). **Differs from production:** `usr/bin/exec-ohmychadwm`: the inline "no folder → copy from skel" block is replaced by `kiro-seed-config .config/ohmychadwm`
+  (kiro-system-files), with the old copy kept as the fallback when the helper is missing (plain Arch through ATT). Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> ohmychadwm-nemesis`.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this project is
