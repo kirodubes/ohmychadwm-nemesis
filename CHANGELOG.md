@@ -8,6 +8,8 @@
   did nothing) until they switched the keybinding set in the menu. That build now also listens to the AZERTY
   symbols: tags, gap keys, view-all and next monitor. The AZERTY build (`KIRO_AZERTY true`) is unchanged.
 - README: no longer says ohmychadwm ships AZERTY by default.
+- **The app menu highlights the selected entry** (Erik: amber). leftwm's launcher2 theme colours it with `@sa`,
+  which colors.rasi did not define: rofi warned on every start and drew no highlight.
 
 ### Technical Details
 - `config.def.h`: an `#if !KIRO_AZERTY` block after the TAGKEYS with `TAGKEYS(XK_ampersand … XK_ccedilla)`, the eight
@@ -15,10 +17,12 @@
   the unshifted symbol: on QWERTY only `'` (tag 4) and `;` (next monitor) also fire, both were free (config.def.h and
   sxhkdrc checked). `ohmychadwm-keyboard-layout` and `up.sh`'s QWERTY pin keep working (they only flip the define).
   `config.def.h.default` kept identical. Both modes compile without warnings.
+- colors.rasi: `sa: #ffb30033` (the existing `bga` amber). Checked on picard (labwc): amber block on the selected entry.
 
 ### Files Modified
 - `etc/skel/.config/ohmychadwm/chadwm/config.def.h`, `etc/skel/.config/ohmychadwm/chadwm/config.def.h.default`,
   `etc/skel/.config/ohmychadwm/README.md`
+- `etc/skel/.config/ohmychadwm/rofi/colors.rasi`
 
 ## 2026.12.04
 
