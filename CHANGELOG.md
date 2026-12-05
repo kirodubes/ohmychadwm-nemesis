@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **The workspace keys work on a Belgian (AZERTY) keyboard without a rebuild.** The shipped build is QWERTY
+  (`KIRO_AZERTY false`), so a user who picked a Belgian keyboard in the installer got no Super+1..9 (picard: super+2
+  did nothing) until they switched the keybinding set in the menu. That build now also listens to the AZERTY
+  symbols: tags, gap keys, view-all and next monitor. The AZERTY build (`KIRO_AZERTY true`) is unchanged.
+- README: no longer says ohmychadwm ships AZERTY by default.
+
+### Technical Details
+- `config.def.h`: an `#if !KIRO_AZERTY` block after the TAGKEYS with `TAGKEYS(XK_ampersand … XK_ccedilla)`, the eight
+  gap lines on `XK_section/egrave/exclam/ccedilla`, `XK_agrave` view/tag all and `XK_semicolon` focusmon. dwm matches
+  the unshifted symbol: on QWERTY only `'` (tag 4) and `;` (next monitor) also fire, both were free (config.def.h and
+  sxhkdrc checked). `ohmychadwm-keyboard-layout` and `up.sh`'s QWERTY pin keep working (they only flip the define).
+  `config.def.h.default` kept identical. Both modes compile without warnings.
+
+### Files Modified
+- `etc/skel/.config/ohmychadwm/chadwm/config.def.h`, `etc/skel/.config/ohmychadwm/chadwm/config.def.h.default`,
+  `etc/skel/.config/ohmychadwm/README.md`
+
 ## 2026.12.04
 
 ### What Changed
